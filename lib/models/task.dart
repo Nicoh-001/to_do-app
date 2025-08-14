@@ -126,10 +126,9 @@ class Task {
       customIntervalDays: customIntervalDays ?? this.customIntervalDays,
       category: category ?? this.category,
       tags: tags ?? List<String>.from(this.tags),
-      checklist: checklist ??
-          List<Map<String, dynamic>>.from(
-            this.checklist.map((e) => Map<String, dynamic>.from(e)),
-          ),
+      checklist: checklist ?? List<Map<String, dynamic>>.from(
+        this.checklist.map((e) => Map<String, dynamic>.from(e)),
+      ),
       attachments: attachments ?? List<String>.from(this.attachments),
       isDone: isDone ?? this.isDone,
       isArchived: isArchived ?? this.isArchived,
@@ -188,12 +187,10 @@ class Task {
     }
   }
 
-  /// Generate a unique notification ID
   static int generateNotificationId() {
     return DateTime.now().millisecondsSinceEpoch.remainder(100000);
   }
 
-  /// Schedule a notification for this task
   Future<void> scheduleAlarm() async {
     final dt = dueDateTimeLocal();
     if (dt == null) return;
@@ -206,7 +203,6 @@ class Task {
     );
   }
 
-  /// Cancel the notification for this task
   Future<void> cancelAlarm() async {
     if (notificationId != null) {
       await NotificationService.cancelAlarm(notificationId!);

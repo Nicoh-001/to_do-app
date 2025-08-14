@@ -1,7 +1,7 @@
 // lib/main.dart
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
 import 'screens/auth_screen.dart';
@@ -14,18 +14,18 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Init Hive
+  // Initialize Hive
   await Hive.initFlutter();
   await Hive.openBox('tasks');
   await Hive.openBox('users');
 
-  // Init AuthService
+  // Initialize AuthService
   await AuthService.init();
 
-  // Init timezone
+  // Initialize timezone
   tz.initializeTimeZones();
 
-  // Init notification settings
+  // Initialize notification settings
   const AndroidInitializationSettings androidInit =
       AndroidInitializationSettings('@mipmap/ic_launcher');
   const InitializationSettings initSettings =
